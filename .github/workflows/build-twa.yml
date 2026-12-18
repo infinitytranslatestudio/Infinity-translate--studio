@@ -47,8 +47,10 @@ jobs:
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android.keystore
 
       - name: Create assetlinks.json from your keystore
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          FP=$(keytool -list -v -keystore android.keystore -alias infinity -storepass infinity123 | grep -m1 'SHA256:' | sed 's/.*SHA256: *//')
+          FP=$(keytool -list -v -keystore android.keystore -alias infinity -storepass "$KS_PASS" | grep -m1 'SHA256:' | sed 's/.*SHA256: *//')
           echo "SHA-256 fingerprint: $FP"
           mkdir -p linkfiles
           printf '[{\n  "relation": ["delegate_permission/common.handle_all_urls"],\n  "target": {\n    "namespace": "android_app",\n    "package_name": "com.infinity.translate.studio",\n    "sha256_cert_fingerprints": ["%s"]\n  }\n}]\n' "$FP" > linkfiles/assetlinks.json
@@ -59,8 +61,8 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            const host = "officialinfinityofinfinity-pixel.github.io";
-            const base = "https://" + host + "/Infinity-translate-studio/";
+            const host = "infinitytranslatestudio.github.io";
+            const base = "https://" + host + "/Infinity-translate--studio/";
             const manifest = {
               packageId: "com.infinity.translate.studio",
               host: host,
@@ -75,7 +77,7 @@ jobs:
               navigationDividerColorDark: "#07070F",
               backgroundColor: "#07070F",
               enableNotifications: false,
-              startUrl: "/Infinity-translate-studio/",
+              startUrl: "/Infinity-translate--studio/",
               iconUrl: base + "Icon.png",
               maskableIconUrl: base + "Icon.png",
               splashScreenFadeOutDuration: 300,
@@ -103,8 +105,8 @@ jobs:
 
       - name: Build TWA APK
         env:
-          BUBBLEWRAP_KEYSTORE_PASSWORD: infinity123
-          BUBBLEWRAP_KEY_PASSWORD: infinity123
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: yes | bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
 
       - name: Upload APK + assetlinks.json
