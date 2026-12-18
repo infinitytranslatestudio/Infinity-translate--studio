@@ -3,6 +3,6 @@
   "target": {
     "namespace": "android_app",
     "package_name": "com.infinity.translate.studio",
-    "sha256_cert_fingerprints": ["75:76:E5:8E:5D:B7:A7:BB:06:7A:7E:09:8E:13:75:5F:6B:67:53:C9:C1:EA:3F:B0:8A:67:9B:33:D4:11:E3:2E"]
+    "sha256_cert_fingerprints": ["68:C0:3D:3A:F5:73:C4:28:FC:66:98:3A:86:CC:95:06:B6:8D:C5:2A:63:E9:A1:85:48:43:60:84:73:FA:5E:4B"]
   }
 }]
