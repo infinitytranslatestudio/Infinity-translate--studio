@@ -59,7 +59,7 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            const host = "officialinfinityofinfinity-pixel.github.io";
+            const host = "infinitytranslatestudio/Infinity-translate--studio";
             const base = "https://" + host + "/Infinity-translate-studio/";
             const manifest = {
               packageId: "com.infinity.translate.studio",
