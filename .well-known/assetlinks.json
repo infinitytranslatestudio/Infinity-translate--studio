@@ -2,7 +2,7 @@
   "relation": ["delegate_permission/common.handle_all_urls"],
   "target": {
     "namespace": "android_app",
-    "package_name": "com.Infinity.translate.studio",
+    "package_name": "com.infinity.translate.studio",
     "sha256_cert_fingerprints": ["68:C0:3D:3A:F5:73:C4:28:FC:66:98:3A:86:CC:95:06:B6:8D:C5:2A:63:E9:A1:85:48:43:60:84:73:FA:5E:4B"]
   }
 }]
