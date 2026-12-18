@@ -1,8 +1,8 @@
 {
   "name": "Infinity translate studio",
   "short_name": "INFINITY translate studio",
-  "start_url": "/Infinity-translate-studio/",
-  "scope": "/Infinity-translate-studio/",
+  "start_url": "/Infinitytranslatestudio/",
+  "scope": "/Infinitytranslatestudio/",
   "display": "standalone",
   "background_color": "#0A192F",
   "theme_color": "#0A192F",
