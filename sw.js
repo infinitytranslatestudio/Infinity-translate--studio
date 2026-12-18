@@ -1,4 +1,4 @@
-const CACHE = 'infinity-translate-v1';
+const CACHE = 'infinity-translate-studio-v1';
 const CORE = ['./', 'index.html', 'manifest.json', 'Icon.png'];
 
 self.addEventListener('install', (e) => {
