@@ -1,0 +1,17 @@
+{
+  "name": "INFINITY Translate",
+  "short_name": "INFINITY Translate",
+  "start_url": "/Infinity-translate/",
+  "scope": "/Infinity-translate/",
+  "display": "standalone",
+  "background_color": "#0A192F",
+  "theme_color": "#0A192F",
+  "icons": [
+    {
+      "src": "Icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
