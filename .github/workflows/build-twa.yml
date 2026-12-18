@@ -69,7 +69,7 @@ jobs:
           node -e '
             const fs = require("fs");
             const host = "infinitytranslatestudio.github.io";
-            const base = "https://" + host + "/Infinity-translate--studio/";
+            const base = "https://" + host + "/Infinitytranslatestudio/";
             const manifest = {
               packageId: "com.infinity.translate.studio",
               host: host,
@@ -84,7 +84,7 @@ jobs:
               navigationDividerColorDark: "#07070F",
               backgroundColor: "#07070F",
               enableNotifications: false,
-              startUrl: "/Infinity-translate--studio/",
+              startUrl: "/Infinitytranslatestudio/",
               iconUrl: base + "Icon.png",
               maskableIconUrl: base + "Icon.png",
               splashScreenFadeOutDuration: 300,
