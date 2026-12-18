@@ -1,4 +1,4 @@
-name: Build INFINITY Translate TWA APK
+name: Build Infinity translate studio TWA APK
 
 on:
   workflow_dispatch:
@@ -51,7 +51,7 @@ jobs:
           FP=$(keytool -list -v -keystore android.keystore -alias infinity -storepass infinity123 | grep -m1 'SHA256:' | sed 's/.*SHA256: *//')
           echo "SHA-256 fingerprint: $FP"
           mkdir -p linkfiles
-          printf '[{\n  "relation": ["delegate_permission/common.handle_all_urls"],\n  "target": {\n    "namespace": "android_app",\n    "package_name": "com.infinity.translate",\n    "sha256_cert_fingerprints": ["%s"]\n  }\n}]\n' "$FP" > linkfiles/assetlinks.json
+          printf '[{\n  "relation": ["delegate_permission/common.handle_all_urls"],\n  "target": {\n    "namespace": "android_app",\n    "package_name": "com.infinity.translate.studio",\n    "sha256_cert_fingerprints": ["%s"]\n  }\n}]\n' "$FP" > linkfiles/assetlinks.json
           echo "----- assetlinks.json -----"
           cat linkfiles/assetlinks.json
 
@@ -60,12 +60,12 @@ jobs:
           node -e '
             const fs = require("fs");
             const host = "officialinfinityofinfinity-pixel.github.io";
-            const base = "https://" + host + "/Infinity-translate/";
+            const base = "https://" + host + "/Infinity-translate-studio/";
             const manifest = {
-              packageId: "com.infinity.translate",
+              packageId: "com.infinity.translate.studio",
               host: host,
-              name: "INFINITY Translate",
-              launcherName: "INFINITY Translate",
+              name: "Infinity translate studio",
+              launcherName: "Infinity translate studio",
               display: "standalone",
               themeColor: "#07070F",
               themeColorDark: "#07070F",
@@ -75,7 +75,7 @@ jobs:
               navigationDividerColorDark: "#07070F",
               backgroundColor: "#07070F",
               enableNotifications: false,
-              startUrl: "/Infinity-translate/",
+              startUrl: "/Infinity-translate-studio/",
               iconUrl: base + "Icon.png",
               maskableIconUrl: base + "Icon.png",
               splashScreenFadeOutDuration: 300,
@@ -110,7 +110,7 @@ jobs:
       - name: Upload APK + assetlinks.json
         uses: actions/upload-artifact@v4
         with:
-          name: INFINITY-Translate-TWA-APK
+          name: Infinity-translate-studio-TWA-APK
           path: |
             app-release-signed.apk
             linkfiles/assetlinks.json
