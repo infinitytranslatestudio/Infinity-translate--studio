@@ -44,7 +44,14 @@ jobs:
           EOF
 
       - name: Restore Keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android.keystore
+        env:
+          B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          echo "base64 length: ${#B64}"
+          echo "$B64" | tr -d ' \r\n' | base64 -d > android.keystore
+          ls -l android.keystore
+          keytool -list -keystore android.keystore -storepass "$KS_PASS"
 
       - name: Create assetlinks.json from your keystore
         env:
