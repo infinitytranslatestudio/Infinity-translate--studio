@@ -1,17 +1,24 @@
 {
   "name": "Infinity translate studio",
   "short_name": "Infinity translate studio",
-  "start_url": "/infinitytranslatestudio/",
-  "scope": "/infinitytranslatestudio/",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0A192F",
   "theme_color": "#0A192F",
   "icons": [
     {
-      "src": "Icon.png",
+      "src": "/Icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/Icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
